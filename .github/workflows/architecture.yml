@@ -33,7 +33,7 @@ jobs:
           CLEANARCH_TEST_PROOFS: "1"
       - name: Check generated strict project
         run: |
-          uv run --locked cleanarch init "$RUNNER_TEMP/cleanarch-fixture" --package cleanarch_fixture
+          uv run --locked cleanarch init "$RUNNER_TEMP/cleanarch-fixture" --package task_demo
           uv run --locked cleanarch check --require-strict --project "$RUNNER_TEMP/cleanarch-fixture"
       - name: Run the generated project's CI checks
         if: matrix.python-version == '3.11'
