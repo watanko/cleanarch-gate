@@ -1,6 +1,6 @@
-# CleanArch Gate
+# CleanArch Spec
 
-Python 3.11 以上向けのアーキテクチャ検査器である。新規プロジェクトでは、層間依存、クラスとポートの宣言、ドメイン層の構文、外部 I/O の配置、有限状態モデルの性質、レイヤ別のテストと変異の検出を CI の必須チェックにできる。検査器の実行時依存は標準ライブラリであり、CI の開発ツールは uv で管理する。
+Python 3.11 以上で、検証可能なドメインモデルを書くためのフレームワークである。ドメインの業務ルールを制約付きの Python で記述し、実装から TLA+ の状態モデルや Z3 の検証条件を生成する。`cleanarch verify` で、レイヤ境界、形式検証、レイヤ別テスト、変異テストを CI にまとめられる。検査器の実行時依存は標準ライブラリであり、CI の開発ツールは uv で管理する。[仕様ガイド](https://github.com/watanko/cleanarch-spec/wiki)
 
 ## サンプルを動かす
 
@@ -11,10 +11,10 @@ uv sync --locked
 uv build --wheel
 uv run --locked cleanarch init ../task-demo --package task_demo
 mkdir -p ../task-demo/vendor
-cp dist/cleanarch_gate-0.8.0-py3-none-any.whl ../task-demo/vendor/
+cp dist/cleanarch_spec-0.9.0-py3-none-any.whl ../task-demo/vendor/
 
 cd ../task-demo
-uv add vendor/cleanarch_gate-0.8.0-py3-none-any.whl
+uv add vendor/cleanarch_spec-0.9.0-py3-none-any.whl
 uv run --locked cleanarch verify --require-models --require-proofs --require-tests --require-verification --mutate --test-report quality-tests.json --verification-report verification-report.json
 uv run --locked python -m task_demo.bootstrap "仕様を読む" --db tasks.sqlite3
 ```
@@ -109,7 +109,7 @@ uv run --locked cleanarch model --emit formal-results
 
 ### 関数、決定表、関係、任意長データの証明
 
-`domain` のモジュール直下の関数は、`cleanarch_gate.domain.proof` のデコレーターで検証の対象にできる。既存の厳格プロファイルに加えて、検証器が Python の本体を制御フローと数式に変換する。Z3 の `SAT` は反例または存在証明、`UNSAT` は違反入力が存在しないことを表す。検査ごとに期待する結果を固定し、`unknown`、タイムアウト、変換の対象外の構文はエラーにする。[Z3 の充足可能性と妥当性](https://microsoft.github.io/z3guide/docs/logic/propositional-logic/#satisfiability-and-validity)
+`domain` のモジュール直下の関数は、`cleanarch_spec.domain.proof` のデコレーターで検証の対象にできる。既存の厳格プロファイルに加えて、検証器が Python の本体を制御フローと数式に変換する。Z3 の `SAT` は反例または存在証明、`UNSAT` は違反入力が存在しないことを表す。検査ごとに期待する結果を固定し、`unknown`、タイムアウト、変換の対象外の構文はエラーにする。[Z3 の充足可能性と妥当性](https://microsoft.github.io/z3guide/docs/logic/propositional-logic/#satisfiability-and-validity)
 
 | 宣言 | 検証する性質 |
 | --- | --- |
@@ -203,6 +203,19 @@ JSON には元のソースとテストのハッシュ、変異の位置、差し
 適合検査の `seed(path, instance)` には、Alloy のシグネチャ・関係タプル・skolem が渡る。 `invoke(path, bindings) -> bool` は skolem に束縛された入力で実際の操作を呼ぶ。生成例では同一テナント内の委任あり、他テナントからの委任あり、同一テナント内の委任なしをそれぞれ確認する。検査範囲は宣言した名前付き witness と観測対象のテーブルである。 [Alloy の仕様](https://alloytools.org/spec.html)
 
 マイグレーションは一時 SQLite ファイルに適用し、スクリプトごとにトランザクションと `user_version` を管理する。生成例の旧書き込み経路は前版と同じ `AddTask` と `SQLiteTasks` を使う。互換性の保証範囲は、指定した旧・新ドライバーと移行経路である。結果は `--verification-report` の JSON にルール ID、実行結果、コードと素材のハッシュ付きで記録する。
+
+## CleanArch Gate から移行する
+
+v0.9.0 から、配布名は `cleanarch-spec`、Python の import 名は `cleanarch_spec` となる。既存プロジェクトでは依存関係と `cleanarch_gate` からの import を更新する。CLI は `cleanarch`、設定は `[tool.cleanarch]` を引き続き使う。
+
+wheel を配置したプロジェクトのルートで、依存関係を入れ替える。
+
+```sh
+uv remove cleanarch-gate
+uv add vendor/cleanarch_spec-0.9.0-py3-none-any.whl
+```
+
+たとえば状態遷移の宣言は `from cleanarch_spec.domain.formal import machine, transition` で読み込む。更新した `uv.lock` と wheel をコミットする。
 
 ## 既存プロジェクトに導入する
 

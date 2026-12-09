@@ -5,9 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cleanarch_gate.bootstrap.cli import main
-from cleanarch_gate.infrastructure.test_project import test_inventory
-from cleanarch_gate.infrastructure.verification_runtime import _run
+from cleanarch_spec.bootstrap.cli import main
+from cleanarch_spec.infrastructure.test_project import test_inventory
+from cleanarch_spec.infrastructure.verification_runtime import _run
 
 
 class VerificationTest(unittest.TestCase):

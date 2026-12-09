@@ -6,13 +6,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cleanarch_gate.adapters.formal_python import collect_machines
-from cleanarch_gate.application.tla import (
+from cleanarch_spec.adapters.formal_python import collect_machines
+from cleanarch_spec.application.tla import (
     coverage_diagnostics,
     reachable_states,
     render_model,
 )
-from cleanarch_gate.bootstrap.cli import main
+from cleanarch_spec.bootstrap.cli import main
 
 
 class FormalTest(unittest.TestCase):
@@ -180,7 +180,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import final
-from cleanarch_gate.domain.formal import (
+from cleanarch_spec.domain.formal import (
     cover, initial, invariant, leads_to, machine, predicate, progress, transition,
 )
 

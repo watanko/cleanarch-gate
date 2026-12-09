@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cleanarch_gate.adapters.smt_python import collect_proofs
-from cleanarch_gate.bootstrap.cli import main
+from cleanarch_spec.adapters.smt_python import collect_proofs
+from cleanarch_spec.bootstrap.cli import main
 
 
 class ProofTest(unittest.TestCase):

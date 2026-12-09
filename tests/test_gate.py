@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from cleanarch_gate.bootstrap.cli import main
+from cleanarch_spec.bootstrap.cli import main
 
 
 class GateTest(unittest.TestCase):

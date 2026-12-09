@@ -1,10 +1,10 @@
 import itertools
 import unittest
 
-from cleanarch_gate.application.check import check_dependencies
-from cleanarch_gate.application.graph import cyclic_components
-from cleanarch_gate.domain.model import ImportRef, Location, Module
-from cleanarch_gate.domain.policy import Policy
+from cleanarch_spec.application.check import check_dependencies
+from cleanarch_spec.application.graph import cyclic_components
+from cleanarch_spec.domain.model import ImportRef, Location, Module
+from cleanarch_spec.domain.policy import Policy
 
 
 class PolicyTest(unittest.TestCase):
