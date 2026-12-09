@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cleanarch-gate"
+version = "0.8.0"
+description = "A build-time Clean Architecture gate for Python applications"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+cleanarch = "cleanarch_gate.bootstrap.cli:main"
+
+[dependency-groups]
+dev = ["ruff", "ty", "z3-solver==4.15.0.0", "hypothesis==6.170.35"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"cleanarch_gate.infrastructure" = ["semgrep.yml", "tla2tools.jar", "tla2tools-LICENSE.txt", "alloy.jar", "alloy-LICENSE.txt"]
+
+[tool.ruff]
+target-version = "py311"
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "SIM", "UP"]
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.cleanarch]
+package = "cleanarch_gate"
+
+[tool.cleanarch.allow-external]
+domain = ["contextvars", "inspect"]

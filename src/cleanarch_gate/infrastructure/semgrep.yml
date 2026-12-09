@@ -1,0 +1,14 @@
+rules:
+  - id: cleanarch-explicit-import-form
+    languages: [python]
+    severity: ERROR
+    message: Declare an explicit symbol with from module import name.
+    patterns:
+      - pattern: import $MODULE
+      - pattern-not-regex: '\bfrom\s+[.\w]+\s+import\b'
+
+  - id: cleanarch-explicit-import-member
+    languages: [python]
+    severity: ERROR
+    message: Declare each imported symbol by name.
+    pattern: from $MODULE import *
